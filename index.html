@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YMarket - מדריך פורטל הזמנות B2B</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #1B3A5C;
+      --navy-dark: #112A45;
+      --navy-light: #2A5080;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --accent: #3b82f6;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    body {
+      font-family: 'Heebo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0a1628 0%, #0d1f3c 30%, var(--navy-dark) 60%, #0a1628 100%);
+      color: white;
+      padding: 80px 24px 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(27,58,92,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(27,58,92,0.12) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.5;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+    .hero .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: white;
+      font-weight: 800;
+      font-size: 36px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 60px rgba(27,58,92,0.5);
+    }
+
+    .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.5); font-weight: 300; }
+
+    .hero .badge {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Glow orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .orb-1 { top: 10%; right: 15%; width: 300px; height: 300px; background: rgba(27,58,92,0.4); }
+    .orb-2 { bottom: 10%; left: 10%; width: 200px; height: 200px; background: rgba(42,80,128,0.3); }
+
+    /* Container */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Stats bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: -50px;
+      position: relative;
+      z-index: 2;
+      padding: 0 24px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    .stat-card .number { font-size: 2rem; font-weight: 800; color: var(--navy); }
+    .stat-card .label { font-size: 0.8rem; color: var(--text-light); margin-top: 4px; }
+
+    /* Section */
+    .section { padding: 60px 0; }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .section-desc {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 40px;
+    }
+
+    /* Page cards */
+    .page-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+
+    .page-card {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .page-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+
+    .page-card-header {
+      padding: 28px 32px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .page-card-header h3 { font-size: 1.3rem; font-weight: 700; }
+    .page-card-header .route {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      font-family: 'Courier New', monospace;
+      color: var(--navy-light);
+      background: rgba(27,58,92,0.06);
+      padding: 2px 10px;
+      border-radius: 6px;
+      direction: ltr;
+    }
+
+    .page-card-body { padding: 24px 32px 32px; }
+
+    /* Feature list */
+    .features { list-style: none; }
+    .features li {
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .features li:last-child { border-bottom: none; }
+    .features li .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    /* Sub-features */
+    .sub-features {
+      list-style: none;
+      margin-top: 6px;
+      padding-right: 20px;
+    }
+    .sub-features li {
+      font-size: 0.83rem;
+      color: var(--text-light);
+      padding: 3px 0;
+      border-bottom: none;
+    }
+    .sub-features li::before {
+      content: '›';
+      margin-left: 8px;
+      color: var(--navy-light);
+      font-weight: 700;
+    }
+
+    /* Tech section */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .tech-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+
+    .tech-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .file-tree {
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      direction: ltr;
+      text-align: left;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+    .file-tree .folder { color: var(--navy); font-weight: 600; }
+    .file-tree .comment { color: #94a3b8; }
+
+    /* Design section */
+    .design-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .design-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .design-card .icon { font-size: 32px; margin-bottom: 12px; }
+    .design-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .design-card p { font-size: 0.8rem; color: var(--text-light); }
+
+    .color-strip {
+      display: flex;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 40px;
+      margin-top: 12px;
+    }
+    .color-strip div { flex: 1; }
+
+    /* Flow section */
+    .flow-steps {
+      display: flex;
+      gap: 0;
+      align-items: flex-start;
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .flow-step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      padding: 0 12px;
+    }
+
+    .flow-step .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .flow-step h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .flow-step p { font-size: 0.78rem; color: var(--text-light); }
+
+    .flow-line {
+      position: absolute;
+      top: 42px;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(to left, var(--navy), rgba(27,58,92,0.15));
+      z-index: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.85rem;
+    }
+    footer .brand { color: white; font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .tech-grid { grid-template-columns: 1fr; }
+      .design-grid { grid-template-columns: 1fr; }
+      .flow-steps { flex-direction: column; align-items: stretch; gap: 16px; }
+      .flow-step { text-align: right; display: flex; align-items: center; gap: 16px; }
+      .flow-step .step-num { flex-shrink: 0; margin-bottom: 0; }
+      .flow-line { display: none; }
+      .page-card-header { padding: 20px; }
+      .page-card-body { padding: 20px; }
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate { animation: fadeUp 0.6s ease-out both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="hero-content">
+      <div class="logo animate">Y</div>
+      <h1 class="animate delay-1">פורטל הזמנות B2B</h1>
+      <p class="animate delay-2">מדריך מלא למערכת ההזמנות של וואי מרקט</p>
+      <div class="badge animate delay-3">גרסה 1.0 &bull; פברואר 2026</div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-card animate delay-1">
+      <div class="number">1,114</div>
+      <div class="label">מוצרים בקטלוג</div>
+    </div>
+    <div class="stat-card animate delay-2">
+      <div class="number">5</div>
+      <div class="label">מסכים ראשיים</div>
+    </div>
+    <div class="stat-card animate delay-3">
+      <div class="number">12</div>
+      <div class="label">קומפוננטות</div>
+    </div>
+    <div class="stat-card animate delay-4">
+      <div class="number">7</div>
+      <div class="label">API endpoints</div>
+    </div>
+  </div>
+
+  <!-- User Flow -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">תהליך ההזמנה</h2>
+      <p class="section-desc">5 שלבים פשוטים מהתחברות ועד אישור</p>
+
+      <div style="position: relative;">
+        <div class="flow-line"></div>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <h4>התחברות</h4>
+            <p>שם משתמש + סיסמה</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <h4>בחירת מוצרים</h4>
+            <p>חיפוש, פילטרים, הוספה לסל</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <h4>בדיקת סל</h4>
+            <p>כמויות, תאריך, הערות</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">4</div>
+            <h4>אישור</h4>
+            <p>סיכום הזמנה + שליחה</p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">5</div>
+            <h4>מעקב</h4>
+            <p>סטטוס + היסטוריה</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pages -->
+  <section class="section" style="background: white; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <h2 class="section-title">מסכי המערכת</h2>
+      <p class="section-desc">סקירה מפורטת של כל מסך ותכונותיו</p>
+
+      <div class="page-grid">
+
+        <!-- Login -->
+        <div class="page-card">
+          <div class="page-card-header">
+            <div class="page-icon" style="background: linear-gradient(135deg, #0a1628, var(--navy));">
+              <span style="font-size: 28px;">&#128274;</span>
+            </div>
+            <div>
+              <h3>התחברות</h3>
+              <span class="route">/portal/login</span>
+            </div>
+          </div>
+          <div class="page-card-body">
+            <ul class="features">
+              <li><span class="dot" style="background: var(--navy);"></span>
+                <div>
+                  <strong>עיצוב כהה-פוטוריסטי</strong> עם אפקטי זכוכית (glassmorphism)
+                  <ul class="sub-features">
+                    <li>רקע gradient כהה עם grid pattern</li>
+                    <li>אורות זוהרים (glow orbs) באנימציה</li>
+                    <li>כרטיס כניסה שקוף עם blur</li>
+                  </ul>
+                </div>
+              </li>
+              <li><span class="dot" style="background: var(--accent);"></span>
+                <div><strong>שדות קלט</strong> - שם משתמש / מספר לקוח + סיסמה עם אייקונים</div>
+              </li>
+              <li><span class="dot" style="background: var(--green);"></span>
+                <div><strong>אנימציית כניסה</strong> - fade-in + slide-up עם delay מדורג</div>
+              </li>
+              <li><span class="dot" style="background: var(--amber);"></span>
+                <div><strong>תגיות אמון</strong> - SSL מאובטח, משלוח מהיר, 15+ שנות ניסיון</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Main Order Page -->
+        <div class="page-card">
+          <div class="page-card-header">
+            <div class="page-icon" style="background: linear-gradient(135deg, var(--navy), var(--navy-light));">
+              <span style="font-size: 28px;">&#128722;</span>
+            </div>
+            <div>
+              <h3>הזמנה חדשה - המסך הראשי</h3>
+              <span class="route">/portal</span>
+            </div>
+          </div>
+          <div class="page-card-body">
+            <ul class="features">
+              <li><span class="dot" style="background: var(--navy);"></span>
+                <div>
+                  <strong>Header ניווט</strong>
+                  <ul class="sub-features">
+                    <li>לוגו Y + YMarket</li>
+                    <li>ניווט: הזמנה חדשה | ההזמנות שלי | החשבון שלי</li>
+                    <li>שם לקוח + תגית סניף (ללקוח הורה)</li>
+                    <li>במובייל: תפריט המבורגר + כפתור סל</li>
+                  </ul>
+                </div>
+              </li>
+              <li><span class="dot" style="background: var(--accent);"></span>
+                <div>
+                  <strong>בורר סניפים</strong> (ללקוחות הורה בלבד)
+                  <ul class="sub-features">
+                    <li>דרופדאון לבחירת סניף להזמנה</li>
+                    <li>כפתור "סניף חדש" עם מודל יצירה</li>
+                    <li>המחירון מועתק אוטומטית מהלקוח הראשי</li>
+                  </ul>
+                </div>
+              </li>
+              <li><span class="dot" style="background: #8b5cf6;"></span>
+                <div>
+                  <strong>קטלוג מוצרים</strong> (צד ימין)
+                  <ul class="sub-features">
+                    <li>חיפוש לפי שם מוצר, מק"ט, ברקוד</li>
+                    <li>מיון: ברירת מחדל / שם / מחיר / פופולריים</li>
+                    <li>טאבים: המוצרים שלי | כל המוצרים (1,114) | מומלצים</li>
+                    <li>פילטר קטגוריות - רצועת כפתורים אופקית עם גלילה</li>
+                    <li>כרטיסי מוצר עם תמונה 3:4, hover effects, תגיות "קבוע" ו-"הוזמן"</li>
+                  </ul>
+                </div>
+              </li>
+              <li><span class="dot" style="background: var(--green);"></span>
+                <div>
+                  <strong>סל קניות</strong> (צד שמאל - דסקטופ)
+                  <ul class="sub-features">
+                    <li>Sticky - נצמד למסך בגלילה, רשימת פריטים נגללת</li>
+                    <li>פרוגרס בר - כמה חסר למינימום הזמנה (1,600 ש"ח)</li>
+                    <li>כפתורי +/- לשינוי כמות + מחיקה</li>
+                    <li>תאריך אספקה + הערות באקורדיון (סגור בדיפולט)</li>
+                    <li>סיכום: לפני מע"מ, מע"מ, סה"כ לתשלום</li>
+                    <li>כפתור "שלח הזמנה" - חסום אם מתחת למינימום</li>
+                  </ul>
+                </div>
+              </li>
+              <li><span class="dot" style="background: var(--amber);"></span>
+                <div>
+                  <strong>מובייל</strong>
+                  <ul class="sub-features">
+                    <li>בר סל צף בתחתית עם מספר פריטים + סכום</li>
+                    <li>Drawer נפתח מצד שמאל עם תוכן הסל</li>
+                    <li>Toast הודעה כשמוסיפים פריט</li>
+                  </ul>
+                </div>
+              </li>
+              <li><span class="dot" style="background: var(--red);"></span>
+                <div>
+                  <strong>מודל אישור הזמנה</strong> - טבלת פריטים, סיכום כספי, כפתורי אישור/ביטול
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="page-card">
+          <div class="page-card-header">
+            <div class="page-icon" style="background: linear-gradient(135deg, #4f46e5, #7c3aed);">
+              <span style="font-size: 28px;">&#128203;</span>
+            </div>
+            <div>
+              <h3>ההזמנות שלי</h3>
+              <span class="route">/portal/orders</span>
+            </div>
+          </div>
+          <div class="page-card-body">
+            <ul class="features">
+              <li><span class="dot" style="background: #4f46e5;"></span>
+                <div><strong>רשימת הזמנות</strong> - כרטיסים עם מספר, סטטוס (badge צבעוני), תאריך, סכום</div>
+              </li>
+              <li><span class="dot" style="background: var(--accent);"></span>
+                <div><strong>תגית סניף</strong> - כחולה על הזמנות של סניפים (ללקוח הורה)</div>
+              </li>
+              <li><span class="dot" style="background: var(--green);"></span>
+                <div><strong>פירוט פריטים</strong> - מספר פריטים + שמות (עד 3)</div>
+              </li>
+              <li><span class="dot" style="background: var(--amber);"></span>
+                <div><strong>מצב ריק</strong> - אייקון עגלה + כפתור "בצע הזמנה ראשונה"</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Order detail -->
+        <div class="page-card">
+          <div class="page-card-header">
+            <div class="page-icon" style="background: linear-gradient(135deg, #0891b2, #06b6d4);">
+              <span style="font-size: 28px;">&#128196;</span>
+            </div>
+            <div>
+              <h3>פרטי הזמנה</h3>
+              <span class="route">/portal/orders/[id]</span>
+            </div>
+          </div>
+          <div class="page-card-body">
+            <ul class="features">
+              <li><span class="dot" style="background: #0891b2;"></span>
+                <div><strong>כותרת</strong> - מספר הזמנה + תאריך הזמנה + תאריך אספקה + badge סטטוס</div>
+              </li>
+              <li><span class="dot" style="background: var(--accent);"></span>
+                <div><strong>טבלת פריטים</strong> - מוצר, כמות, מחיר ליחידה, סה"כ לשורה</div>
+              </li>
+              <li><span class="dot" style="background: var(--green);"></span>
+                <div><strong>סיכום כספי</strong> - לפני מע"מ, מע"מ (דינמי), סה"כ כולל</div>
+              </li>
+              <li><span class="dot" style="background: var(--amber);"></span>
+                <div><strong>כפתור "הזמן שוב"</strong> - משחזר את הפריטים מההזמנה לסל חדש</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Account -->
+        <div class="page-card">
+          <div class="page-card-header">
+            <div class="page-icon" style="background: linear-gradient(135deg, #059669, #10b981);">
+              <span style="font-size: 28px;">&#128100;</span>
+            </div>
+            <div>
+              <h3>החשבון שלי</h3>
+              <span class="route">/portal/account</span>
+            </div>
+          </div>
+          <div class="page-card-body">
+            <ul class="features">
+              <li><span class="dot" style="background: #059669;"></span>
+                <div><strong>כרטיס יתרה</strong> - יתרה פתוחה (אדום = חוב, ירוק = ללא חוב)</div>
+              </li>
+              <li><span class="dot" style="background: var(--accent);"></span>
+                <div>
+                  <strong>טאב "פרטי חשבון"</strong>
+                  <ul class="sub-features">
+                    <li>שם העסק, ח.פ/ע.מ, טלפון, אימייל</li>
+                    <li>עיר, כתובת, תנאי תשלום</li>
+                  </ul>
+                </div>
+              </li>
+              <li><span class="dot" style="background: var(--amber);"></span>
+                <div>
+                  <strong>טאב "מסמכים"</strong>
+                  <ul class="sub-features">
+                    <li>טבלת מסמכים פתוחים: חשבוניות, זיכויים</li>
+                    <li>סוג + מספר, תאריך, סכום, יתרה</li>
+                    <li>כפתור הורדת PDF ישירות מרווחית</li>
+                  </ul>
+                </div>
+              </li>
+              <li><span class="dot" style="background: var(--red);"></span>
+                <div><strong>טאב "סיסמה"</strong> - שינוי סיסמה: נוכחית + חדשה + אימות</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">מבנה טכני</h2>
+      <p class="section-desc">Next.js 15 + TypeScript + Tailwind CSS + Prisma + PostgreSQL</p>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>&#128193; דפים (Pages)</h4>
+          <div class="file-tree">
+<span class="folder">src/app/portal/</span>
+├── <span class="folder">layout.tsx</span> <span class="comment">// auth check + redirect</span>
+├── <span class="folder">page.tsx</span> <span class="comment">// main order page</span>
+├── <span class="folder">login/</span>page.tsx <span class="comment">// login</span>
+├── <span class="folder">orders/</span>
+│   ├── page.tsx <span class="comment">// order list</span>
+│   └── <span class="folder">[id]/</span>page.tsx <span class="comment">// order detail</span>
+└── <span class="folder">account/</span>page.tsx <span class="comment">// my account</span>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>&#128296; קומפוננטות</h4>
+          <div class="file-tree">
+<span class="folder">src/components/portal/</span>
+├── PortalHeader.tsx <span class="comment">// nav bar</span>
+├── ItemCard.tsx <span class="comment">// product card</span>
+├── ItemCatalog.tsx <span class="comment">// catalog + filters</span>
+├── CartPanel.tsx <span class="comment">// cart sidebar + drawer</span>
+├── CartItem.tsx <span class="comment">// cart line item</span>
+├── OrderConfirmModal.tsx <span class="comment">// confirm dialog</span>
+└── OrderStatusBadge.tsx <span class="comment">// status pill</span>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>&#9889; API Routes</h4>
+          <div class="file-tree">
+<span class="folder">src/app/api/portal/</span>
+├── <span class="folder">auth/</span>
+│   ├── login/ <span class="comment">// POST login</span>
+│   └── logout/ <span class="comment">// POST logout</span>
+├── items/ <span class="comment">// GET catalog + prices</span>
+├── orders/ <span class="comment">// GET list, POST create</span>
+├── <span class="folder">orders/[id]/</span> <span class="comment">// GET detail</span>
+├── account/ <span class="comment">// GET info, PUT password</span>
+├── children/ <span class="comment">// GET/POST branches</span>
+└── settings/ <span class="comment">// GET vat, min order</span>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>&#128736; טכנולוגיות</h4>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px;">
+            <div style="padding: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; text-align: center;">
+              <div style="font-size: 1.5rem; margin-bottom: 4px;">&#9883;</div>
+              <div style="font-size: 0.75rem; font-weight: 600;">Next.js 15</div>
+              <div style="font-size: 0.65rem; color: var(--text-light);">App Router</div>
+            </div>
+            <div style="padding: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; text-align: center;">
+              <div style="font-size: 1.5rem; margin-bottom: 4px;">&#128268;</div>
+              <div style="font-size: 0.75rem; font-weight: 600;">TypeScript</div>
+              <div style="font-size: 0.65rem; color: var(--text-light);">Type-safe</div>
+            </div>
+            <div style="padding: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; text-align: center;">
+              <div style="font-size: 1.5rem; margin-bottom: 4px;">&#127912;</div>
+              <div style="font-size: 0.75rem; font-weight: 600;">Tailwind CSS</div>
+              <div style="font-size: 0.65rem; color: var(--text-light);">Utility-first</div>
+            </div>
+            <div style="padding: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; text-align: center;">
+              <div style="font-size: 1.5rem; margin-bottom: 4px;">&#128451;</div>
+              <div style="font-size: 0.75rem; font-weight: 600;">Prisma + PG</div>
+              <div style="font-size: 0.65rem; color: var(--text-light);">Database ORM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design -->
+  <section class="section" style="background: white; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <h2 class="section-title">עיצוב ו-UX</h2>
+      <p class="section-desc">עיצוב מקצועי בהשראת Saleor Storefront</p>
+
+      <div class="design-grid">
+        <div class="design-card">
+          <div class="icon">&#127912;</div>
+          <h4>צבעי מותג</h4>
+          <p>פלטה מבוססת Navy מקצועית</p>
+          <div class="color-strip">
+            <div style="background: #112A45;"></div>
+            <div style="background: #1B3A5C;"></div>
+            <div style="background: #2A5080;"></div>
+            <div style="background: #f8fafc;"></div>
+          </div>
+        </div>
+
+        <div class="design-card">
+          <div class="icon">&#128241;</div>
+          <h4>רספונסיבי</h4>
+          <p>מותאם למובייל, טאבלט ודסקטופ</p>
+          <div style="display: flex; justify-content: center; gap: 8px; margin-top: 12px;">
+            <div style="width: 24px; height: 40px; border: 2px solid var(--navy); border-radius: 4px;"></div>
+            <div style="width: 32px; height: 40px; border: 2px solid var(--navy-light); border-radius: 4px;"></div>
+            <div style="width: 50px; height: 36px; border: 2px solid var(--text-light); border-radius: 4px;"></div>
+          </div>
+        </div>
+
+        <div class="design-card">
+          <div class="icon">&#8592;</div>
+          <h4>RTL מלא</h4>
+          <p>עברית מימין לשמאל, כיוון לוגי</p>
+          <div style="margin-top: 12px; font-size: 0.75rem; color: var(--text-light); background: #f8fafc; padding: 8px; border-radius: 8px; font-family: monospace; direction: ltr; text-align: left;">
+            dir="rtl" lang="he"
+          </div>
+        </div>
+
+        <div class="design-card">
+          <div class="icon">&#127744;</div>
+          <h4>1,114 תמונות</h4>
+          <p>תמונות מעוצבות עם בר קטגוריה צבעוני</p>
+          <div class="color-strip" style="height: 6px; margin-top: 12px;">
+            <div style="background: #2E7D32;"></div>
+            <div style="background: #C62828;"></div>
+            <div style="background: #1565C0;"></div>
+            <div style="background: #6A1B9A;"></div>
+            <div style="background: #EF6C00;"></div>
+            <div style="background: #00838F;"></div>
+          </div>
+        </div>
+
+        <div class="design-card">
+          <div class="icon">&#10024;</div>
+          <h4>אנימציות</h4>
+          <p>Fade-in, slide-up, cart-pop, skeleton</p>
+          <div style="margin-top: 12px; display: flex; justify-content: center; gap: 6px;">
+            <div style="width: 8px; height: 8px; background: var(--navy); border-radius: 50%; animation: fadeUp 1s ease infinite;"></div>
+            <div style="width: 8px; height: 8px; background: var(--navy-light); border-radius: 50%; animation: fadeUp 1s ease 0.2s infinite;"></div>
+            <div style="width: 8px; height: 8px; background: #94a3b8; border-radius: 50%; animation: fadeUp 1s ease 0.4s infinite;"></div>
+          </div>
+        </div>
+
+        <div class="design-card">
+          <div class="icon">&#128272;</div>
+          <h4>אימות מאובטח</h4>
+          <p>Cookie httpOnly + middleware redirect</p>
+          <div style="margin-top: 12px; font-size: 0.7rem; color: var(--green); font-weight: 600;">
+            &#10003; portal_token (httpOnly, secure)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="brand">YMarket</div>
+    <p>אספקה חכמה ומדויקת למוסדות</p>
+    <p style="margin-top: 16px; font-size: 0.75rem; opacity: 0.5;">נבנה עם Next.js, Tailwind CSS ו-Claude Code &bull; 2026</p>
+  </footer>
+
+</body>
+</html>
